@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1712">
+<title>ATP LAB — 세포 에너지 시뮬레이터</title>
+<style>
+:root{--bg:#0c1712;--panel:#14231b;--panel2:#1a3024;--line:#31513d;--text:#edf6ee;--muted:#a8bbaa;--green:#a6e3ad;--lime:#d4f49b;--orange:#ffc27a;--red:#ff998c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#294b35 0%,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:28px 20px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:12px;letter-spacing:.18em;color:var(--lime);font-weight:800}.top small{color:var(--muted)}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.06em;line-height:1.04;margin:18px 0 10px}.lead{color:var(--muted);max-width:680px;line-height:1.7;margin:0 0 25px}.tabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:12px 17px;border-radius:12px;font-weight:750}.tab.active{background:var(--green);color:#122017;border-color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:16px;align-items:start}.card{background:linear-gradient(145deg,#192b21f2,#102018f2);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 50px #0002}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;line-height:1.6}.visual{margin-top:15px;background:#0b1710;border:1px solid #294333;border-radius:14px;padding:12px;overflow:hidden}.visual svg{width:100%;height:auto;display:block}.svglabel{font:12px system-ui;fill:#eaf5e9}.svgsmall{font:10px system-ui;fill:#b2c7b5}.supply-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--lime)}.field{padding:12px 0;border-bottom:1px solid #294333}.field:last-child{border:0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}.field select{width:100%;padding:11px;border-radius:10px;background:#0d1a12;border:1px solid #3d6049;color:var(--text)}.primary{width:100%;padding:14px;border-radius:12px;border:0;background:var(--lime);font-weight:900;color:#142017;margin-top:14px}.primary:disabled{opacity:.45;cursor:not-allowed}.ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.stat{background:#0c1a12;border:1px solid #294333;border-radius:12px;padding:12px}.stat span{display:block;font-size:11px;color:var(--muted)}.stat b{font-size:22px;display:block;margin-top:4px}.track{height:8px;background:#263d2d;border-radius:99px;overflow:hidden;margin:10px 0}.track div{height:100%;background:var(--green);width:0;transition:width .35s}.feedback{font-size:13px;line-height:1.75;margin-top:12px}.ok{color:var(--green)}.no{color:var(--red)}.hint{background:#0e1c13;border:1px dashed #45684e;border-radius:12px;padding:12px;color:var(--muted);font-size:12px;line-height:1.65;margin-top:12px}.bottom{display:flex;gap:9px;margin-top:13px}.bottom button{flex:1}.hidden{display:none!important}.complete{border:1px solid #729d76;background:#173324;border-radius:13px;padding:14px;margin-top:14px;line-height:1.7}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legend span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:20px 14px 42px}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.tabs>*{flex:1}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">BIOLOGY INTERACTIVE · FIELD LAB 02</div><small>PLANT CELL ENERGY SYSTEMS</small></header>
+<h1>ATP 생산 연구소<span style="color:var(--lime)">.</span></h1>
+<p class="lead">세포 안의 에너지 발전 시스템을 직접 완성해 보세요. 각 장소에 맞는 물질을 공급하고 전자와 양성자의 이동 경로를 정확하게 연결하면 ATP가 생산됩니다.</p>
+<nav class="tabs" aria-label="실험 선택"><button class="tab active" id="tabOx">01 산화적 인산화</button><button class="tab" id="tabPhoto">02 광인산화</button></nav>
+<div class="layout">
+<section class="card">
+ <div class="supply-head"><div><h2 id="missionTitle">미토콘드리아 발전소</h2><div class="sub" id="missionDesc">세포 호흡의 전자 전달계를 작동시켜 보세요.</div></div><span class="pill" id="missionTag">MITOCHONDRIA</span></div>
+ <div class="visual">
+ <svg id="organelle" viewBox="0 0 560 300" role="img" aria-label="미토콘드리아 내막의 전자 전달과 양성자 이동 개념도">
+ <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#a6e3ad" stroke-width="1.4"/></marker></defs>
+ <g id="mitoShape"><path d="M38 150 C38 60 125 30 270 40 C410 18 520 70 520 150 C520 230 415 275 270 260 C120 278 38 235 38 150Z" fill="#b77e3b" fill-opacity=".12" stroke="#d2a15b" stroke-width="3"/><path d="M65 150 C65 83 135 62 270 68 C400 52 490 90 490 150 C490 210 395 235 270 230 C140 245 65 215 65 150Z" fill="none" stroke="#d2a15b" stroke-width="3"/><path d="M100 93 Q135 120 105 147 Q77 175 118 204 M185 70 Q220 105 186 135 Q160 165 204 199 M285 68 Q320 103 285 135 Q260 165 310 215 M390 69 Q420 100 390 133 Q366 165 414 207" fill="none" stroke="#d2a15b" stroke-width="5"/><text x="280" y="153" text-anchor="middle" class="svglabel" font-weight="bold">미토콘드리아 기질</text><text x="280" y="171" text-anchor="middle" class="svgsmall">NADH · FADH₂ · ATP 합성</text><text x="280" y="22" text-anchor="middle" class="svgsmall">막 사이 공간 · H⁺ 축적</text><path d="M265 48 L265 78" stroke="#a6e3ad" stroke-width="2" marker-end="url(#arr)"/><text x="280" y="291" text-anchor="middle" class="svgsmall">내막(크리스타) — ATP 합성효소에서 H⁺가 기질로 이동</text><rect x="438" y="115" width="12" height="52" rx="5" fill="#a6e3ad"/><text x="456" y="108" class="svgsmall">ATP</text></g>
+ <g id="chloroShape" style="display:none"><rect x="35" y="30" width="490" height="230" rx="90" fill="#83c99b" fill-opacity=".08" stroke="#77b88d" stroke-width="3"/><rect x="78" y="92" width="404" height="116" rx="22" fill="#76b8cb" fill-opacity=".08" stroke="#80c9d5" stroke-width="3"/><path d="M78 115 H482 M78 185 H482" stroke="#80c9d5" stroke-width="2"/><text x="280" y="68" text-anchor="middle" class="svglabel">스트로마</text><text x="280" y="151" text-anchor="middle" class="svglabel" font-weight="bold">틸라코이드 내부 · H⁺ 축적</text><text x="280" y="172" text-anchor="middle" class="svgsmall">물의 광분해로 H⁺ 방출</text><path d="M445 160 L445 220" stroke="#a6e3ad" stroke-width="2" marker-end="url(#arr)"/><text x="280" y="245" text-anchor="middle" class="svgsmall">틸라코이드 막 · ATP 합성효소 → 스트로마</text><text x="280" y="286" text-anchor="middle" class="svgsmall">ATP는 스트로마 쪽에서 합성</text></g>
+ </svg>
+ </div>
+ <div class="legend"><span>전자 전달계</span><span>H⁺ 농도 기울기</span><span>ATP 합성효소</span></div>
+ <div class="hint" id="scienceNote">핵심: 전자는 NADH와 FADH₂에서 공급되고, 산소가 최종 전자수용체가 됩니다.</div>
+</section>
+<section class="card">
+ <div class="supply-head"><div><h2>물질 공급 패널</h2><div class="sub">각 항목에 맞는 물질이나 위치를 선택하세요.</div></div><span class="pill">6 CHECKPOINTS</span></div>
+ <div id="fields"></div>
+ <button class="primary" id="run">⚡ 물질 공급하고 ATP 생산하기</button>
+ <div id="feedback" class="feedback" aria-live="polite"></div>
+ <div class="complete hidden" id="explanation"></div>
+</section>
+</div>
+<section class="card" style="margin-top:16px">
+ <div class="supply-head"><div><h2>발전 시스템 모니터</h2><div class="sub">정확한 공급이 완료되면 ATP 합성 시스템이 가동됩니다.</div></div><span class="pill" id="status">STANDBY</span></div>
+ <div class="sub" style="display:flex;justify-content:space-between"><span>시스템 완성도</span><b id="pct">0%</b></div><div class="track"><div id="bar"></div></div>
+ <div class="stats"><div class="stat"><span>ATP 생산 지수</span><b id="atp">0</b></div><div class="stat"><span>정답 체크포인트</span><b id="hits">0 / 6</b></div><div class="stat"><span>총 연구 점수</span><b id="score">0</b></div></div>
+ <div class="bottom"><button class="ghost" id="reset">현재 실험 초기화</button><button class="ghost" id="next" disabled>다음 실험으로 →</button></div>
+ <div class="complete hidden" id="allDone"><b>🏆 연구 완료!</b><br>산화적 인산화와 광인산화의 물질 이동 경로를 모두 완성했습니다.</div>
+</section>
+<p class="sub" style="margin-top:18px">학습 범위: 산화적 인산화와 비순환적 광인산화. ATP 생산 지수는 학습용 게임 점수이며 실제 ATP 분자 수를 뜻하지 않습니다.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const missions=[
+{title:"미토콘드리아 발전소",desc:"세포 호흡의 전자 전달계를 작동시켜 보세요.",tag:"MITOCHONDRIA",note:"핵심: 전자는 NADH와 FADH₂에서 공급되고, 산소가 최종 전자수용체가 됩니다.",explain:"NADH와 FADH₂가 전자를 전자 전달계에 공급합니다. 최종 전자수용체인 O₂는 전자와 H⁺를 받아 H₂O로 환원됩니다. 양성자는 막 사이 공간에서 기질로 확산하며, ATP 합성효소의 촉매 작용으로 ATP가 기질 쪽에서 생성됩니다.",fields:[
+["장소","내막(크리스타)",["내막(크리스타)","미토콘드리아 기질","외막","세포질"]],
+["전자 공급원","NADH와 FADH₂",["NADH와 FADH₂","H₂O","O₂","NADP⁺"]],
+["최종 전자수용체","O₂",["O₂","CO₂","NADH","H₂O"]],
+["환원되어 생성되는 물질","H₂O",["H₂O","NADPH","O₂","ATP"]],
+["양성자의 확산 방향","막 사이 공간 → 기질",["막 사이 공간 → 기질","기질 → 막 사이 공간","기질 → 세포질","세포질 → 기질"]],
+["ATP 합성 위치","내막의 ATP 합성효소, 기질 쪽",["내막의 ATP 합성효소, 기질 쪽","외막 바깥쪽","막 사이 공간","세포질"]]
+]},
+{title:"엽록체 태양광 발전소",desc:"빛에너지를 이용하는 비순환적 광인산화를 완성하세요.",tag:"CHLOROPLAST",note:"핵심: 빛에너지가 전자 흐름을 구동하고, 물이 전자를 공급하며 NADP⁺가 최종 전자수용체가 됩니다.",explain:"물의 광분해로 전자가 공급되고 O₂가 부산물로 방출됩니다. 전자는 광계 II에서 전자 전달계를 거쳐 광계 I로 이동한 뒤 최종 전자수용체인 NADP⁺에 전달되어 NADPH가 생성됩니다. H⁺는 틸라코이드 내부에서 스트로마로 확산하고, ATP 합성효소는 스트로마 쪽에서 ATP를 합성합니다.",fields:[
+["장소","틸라코이드 막",["틸라코이드 막","엽록체 외막","스트로마","미토콘드리아 내막"]],
+["전자 공급원","H₂O",["H₂O","CO₂","NADPH","O₂"]],
+["최종 전자수용체","NADP⁺",["NADP⁺","O₂","H₂O","NADH"]],
+["환원되어 생성되는 물질","NADPH",["NADPH","H₂O","O₂","ATP"]],
+["양성자의 확산 방향","틸라코이드 내부 → 스트로마",["틸라코이드 내부 → 스트로마","스트로마 → 틸라코이드 내부","엽록체 외부 → 내부","스트로마 → 세포질"]],
+["ATP 합성 위치","틸라코이드 막의 ATP 합성효소, 스트로마 쪽",["틸라코이드 막의 ATP 합성효소, 스트로마 쪽","틸라코이드 내부","엽록체 외막","미토콘드리아 기질"]]
+]}
+];
+let stage=0,completed=[false,false],score=0;
+function draw(){const m=missions[stage];$("missionTitle").textContent=m.title;$("missionDesc").textContent=m.desc;$("missionTag").textContent=m.tag;$("scienceNote").textContent=m.note;$("mitoShape").style.display=stage===0?"":"none";$("chloroShape").style.display=stage===1?"":"none";$("tabOx").classList.toggle("active",stage===0);$("tabPhoto").classList.toggle("active",stage===1);$("fields").innerHTML=m.fields.map((f,i)=>'<div class="field"><label for="f'+i+'">'+(i+1)+'. '+f[0]+'</label><select id="f'+i+'"><option value="">선택하세요</option>'+f[2].map(x=>'<option>'+x+'</option>').join("")+'</select></div>').join("");$("feedback").innerHTML="";$("explanation").classList.add("hidden");$("run").disabled=completed[stage];$("run").textContent=completed[stage]?"✓ 실험 완료":"⚡ 물질 공급하고 ATP 생산하기";$("status").textContent=completed[stage]?"ONLINE":"STANDBY";$("pct").textContent=completed[stage]?"100%":"0%";$("bar").style.width=completed[stage]?"100%":"0%";$("atp").textContent=completed[stage]?"100":"0";$("hits").textContent=completed[stage]?"6 / 6":"0 / 6";$("score").textContent=score;$("next").disabled=!completed[stage];$("allDone").classList.toggle("hidden",!completed.every(Boolean));}
+function check(){if(completed[stage])return;const m=missions[stage];let empty=false,correct=0;const rows=m.fields.map((f,i)=>{const el=$("f"+i);if(!el.value)empty=true;const yes=el.value===f[1];if(yes)correct++;el.style.borderColor=el.value?(yes?"#8acb99":"#d87970"):"";return {label:f[0],yes,answer:f[1]};});if(empty){$("feedback").innerHTML='<span class="no">모든 항목에 물질을 공급해야 합니다.</span>';return;}const percent=Math.round(correct/6*100);$("pct").textContent=percent+"%";$("bar").style.width=percent+"%";$("atp").textContent=percent;$("hits").textContent=correct+" / 6";$("status").textContent=correct===6?"ONLINE":"CHECK REQUIRED";$("feedback").innerHTML='<b class="'+(correct===6?"ok":"no")+'">'+(correct===6?"시스템 가동 성공! ATP가 합성됩니다.":"공급 경로를 다시 확인하세요.")+'</b><br>'+rows.map(r=>'<span class="'+(r.yes?"ok":"no")+'">'+(r.yes?"✓ ":"✕ ")+r.label+(r.yes?"":" — 정답: "+r.answer)+'</span>').join("<br>");if(correct===6){completed[stage]=true;score+=100;$("score").textContent=score;$("status").textContent="ONLINE";$("run").disabled=true;$("run").textContent="✓ 실험 완료";$("next").disabled=false;$("explanation").innerHTML="<b>🔬 작동 원리</b><br>"+m.explain;$("explanation").classList.remove("hidden");$("allDone").classList.toggle("hidden",!completed.every(Boolean));}}
+$("tabOx").addEventListener("click",()=>{stage=0;draw()});$("tabPhoto").addEventListener("click",()=>{stage=1;draw()});$("run").addEventListener("click",check);$("reset").addEventListener("click",()=>{completed[stage]=false;draw()});$("next").addEventListener("click",()=>{if(completed[stage]&&stage===0){stage=1;draw()}else if(completed.every(Boolean))$("allDone").scrollIntoView({behavior:"smooth",block:"center"});});draw();
+})();
+</script></body></html>
