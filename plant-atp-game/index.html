@@ -2,156 +2,111 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#16351f">
-<title>초록이네 ATP 가게 — 세포 에너지 공급 게임</title>
+<meta name="theme-color" content="#254c32">
+<title>초록이네 ATP 가게 - 생명과학 주문 게임</title>
 <style>
-:root{--ink:#283628;--muted:#71806f;--green:#4e8c50;--deep:#225e35;--mint:#dff2cf;--cream:#fff9e9;--paper:#fffdf5;--line:#e5dfc9;--red:#d75e55;--gold:#f2bd53}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e9f5d9,transparent 32%),linear-gradient(135deg,#f8f1d9,#e6f2d5);font-family:system-ui,"Noto Sans KR",sans-serif;color:var(--ink);min-height:100vh}
-button{font:inherit;cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 18px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-weight:950;letter-spacing:.04em;color:var(--deep)}.badge{font-size:12px;padding:7px 11px;border:1px solid #b8d4a5;border-radius:99px;background:#f8ffe9;color:#426f3f;font-weight:800}
-h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;margin:20px 0 7px;line-height:1.1}.lead{color:var(--muted);line-height:1.7;margin:0 0 20px;max-width:800px}
-.modebar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.mode{border:1px solid #cbd9bd;border-radius:13px;background:#fffdf4;padding:11px 16px;color:#65765f;font-weight:850}.mode.active{background:var(--deep);border-color:var(--deep);color:white}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:15px;align-items:start}.panel{background:#fffdf5eF;border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:0 12px 30px #48633112}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.panel h2{font-size:18px;margin:0}.hint{color:var(--muted);font-size:13px;line-height:1.6;margin-top:4px}
-.counter{font-size:12px;font-weight:850;color:#547e46;background:#e9f5d8;border-radius:99px;padding:6px 10px}.game{min-height:430px;margin-top:13px;padding:12px;border-radius:18px;background:linear-gradient(160deg,#f7f3dc,#edf5dc);border:1px solid #e1e8cb;position:relative;overflow:hidden}
-.scene{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:center;min-height:260px}.labsvg{width:100%;max-height:320px}.plant{transform-origin:50% 100%;animation:breathe 2.9s ease-in-out infinite}.plant.sad{animation:shiver .38s ease-in-out infinite}.plant.happy{animation:happy 1s ease-in-out 2}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes shiver{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-9px) rotate(-4deg)}70%{transform:translateY(-4px) rotate(4deg)}}
-.speech{background:#fff;border:2px solid #dce8cd;border-radius:18px;padding:13px;font-size:13px;line-height:1.65;position:relative;box-shadow:0 5px 14px #3b5a3010}.speech:before{content:"";position:absolute;left:-8px;top:30px;width:14px;height:14px;background:#fff;border-left:2px solid #dce8cd;border-bottom:2px solid #dce8cd;transform:rotate(45deg)}.speech b{color:var(--deep)}
-.dropzone{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.slot{border:2px dashed #b9cda9;border-radius:14px;min-height:76px;padding:9px;background:#fffef7;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:3px;transition:.15s}.slot.over{background:#e3f5d6;border-color:var(--green);transform:scale(1.02)}.slot.filled{border-style:solid;background:#eff8e8}.slot.wrong{border-color:#e18b7e;background:#fff0ed;animation:shake .25s 2}.slot strong{font-size:12px}.slot small{font-size:10px;color:var(--muted)}.slot .placed{font-size:12px;font-weight:850;color:#3f703e}.slot .remove{border:0;background:#f5e8d9;color:#8c5b3e;border-radius:8px;font-size:10px;padding:3px 7px;margin-top:2px}
-@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.inventory{border:1px solid #e2dfc9;border-radius:17px;background:#fffefa;padding:13px}.inventory h3{margin:0 0 5px;font-size:14px}.inventory p{margin:0 0 10px;font-size:11px;line-height:1.5;color:var(--muted)}.items{display:flex;flex-wrap:wrap;gap:7px}.item{touch-action:none;user-select:none;border:1px solid #d9dfc9;background:#f5f5e8;border-radius:12px;padding:9px 10px;font-size:12px;font-weight:800;color:#44533f;cursor:grab;box-shadow:0 2px 0 #dce3ce;transition:.12s}.item:active{cursor:grabbing}.item.dragging{opacity:.45;transform:scale(.95)}.item.used{opacity:.38;cursor:not-allowed;text-decoration:line-through}.item.selected{outline:3px solid #94bd76;background:#e7f5d8}
-.controls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.primary{border:0;border-radius:12px;padding:12px 17px;background:var(--deep);color:#fff;font-weight:900;flex:1}.secondary{border:1px solid #ccd9bd;border-radius:12px;padding:11px 14px;background:#fffdf4;color:#52684b;font-weight:800}
-.status{margin-top:10px;min-height:54px;border-radius:13px;padding:11px 13px;font-size:12px;line-height:1.6;background:#f4f1df;color:#68745d}.status.bad{background:#fff0ed;color:#a5443b}.status.good{background:#eaf6df;color:#386d39}
-.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{padding:10px;background:#f8f6e9;border:1px solid #e8e2cd;border-radius:13px}.metric span{font-size:10px;color:var(--muted);display:block}.metric b{display:block;font-size:20px;margin-top:2px}
-.order{margin-top:14px}.order h3{margin:0 0 7px;font-size:14px}.orderline{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee9d7;padding:8px 0;font-size:12px}.orderline:last-child{border:0}.mark{font-size:11px;font-weight:900}.ready{color:#438143}.pending{color:#a3a18c}
-.overlay{position:fixed;inset:0;display:grid;place-items:center;background:#21332188;padding:18px;z-index:10}.modal{max-width:540px;background:var(--paper);border-radius:24px;padding:26px;border:1px solid #e9dfc7;box-shadow:0 25px 90px #17251455}.modal h2{font-size:26px;margin:0 0 10px}.modal p{color:#677361;line-height:1.75;font-size:14px}.modal .primary{width:100%;margin-top:12px}.hidden{display:none!important}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.scene{grid-template-columns:minmax(0,1fr) 190px}}@media(max-width:560px){.app{padding:15px 11px 40px}.scene{grid-template-columns:1fr}.speech:before{display:none}.game{padding:9px}.dropzone{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:70px}.meter{grid-template-columns:repeat(3,1fr)}}
+:root{--ink:#2c3028;--muted:#74776d;--green:#426b3c;--deep:#274b2e;--paper:#fffdf4;--line:#d9d5c7;--red:#c95d50;--gold:#d6a744}
+*{box-sizing:border-box}body{margin:0;background:#e9e8dd;color:var(--ink);font-family:system-ui,"Noto Sans KR",sans-serif}.app{max-width:1120px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:950;color:var(--deep);font-size:17px}.badge{font-size:11px;font-weight:800;background:#e0eadb;color:#496344;border-radius:99px;padding:7px 11px}h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-.05em;margin:19px 0 7px}.lead{color:#687165;line-height:1.65;margin:0 0 18px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid #c8d3c1;border-radius:11px;padding:10px 15px;background:#fdfdf8;color:#51654e;font-weight:850}.tab.active{background:var(--deep);color:white;border-color:var(--deep)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid #d6d3c7;border-radius:18px;padding:17px;box-shadow:0 7px 22px #303b2710}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panelhead h2{font-size:17px;margin:0}.pill{font-size:11px;font-weight:850;background:#edf1e6;color:#52694c;border-radius:99px;padding:6px 9px}.plantbox{display:flex;align-items:center;gap:13px;padding:12px;border-radius:14px;background:#f0f2e7;border:1px solid #dfe4d5;margin:13px 0}.plant{font-size:43px;line-height:1;flex:none;transform-origin:bottom center}.plant.sad{animation:shiver .32s ease-in-out 4}.plant.happy{animation:hop .65s ease-in-out 2}@keyframes shiver{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-4px) rotate(-5deg)}75%{transform:translateX(4px) rotate(5deg)}}@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-12px) rotate(-5deg)}75%{transform:translateY(-5px) rotate(5deg)}}.speech{font-size:13px;line-height:1.55;color:#515c4d}.speech b{color:var(--deep)}
+.orderpaper{background:#fffef9;border:2px solid #36362f;padding:12px;margin-top:12px;box-shadow:3px 4px 0 #d5d2c6}.paper-title{text-align:center;font-weight:950;letter-spacing:.65em;padding:2px 0 10px;font-size:19px}.paper-sub{text-align:center;font-size:10px;color:#777;margin-top:-5px;margin-bottom:8px;letter-spacing:.15em}.paper-meta{display:flex;justify-content:space-between;font-size:11px;border-top:1px solid #333;border-bottom:1px solid #333;padding:6px 2px;margin-bottom:9px}.sectionbar{background:#33332e;color:white;text-align:center;font-size:12px;font-weight:900;letter-spacing:.25em;padding:6px;margin-top:10px}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu-section{min-width:0}.menu-row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border:0;border-bottom:1px solid #d8d5ca;background:transparent;padding:8px 6px;text-align:left;color:#303129;font-size:12px;min-height:38px}.menu-row .price{font-variant-numeric:tabular-nums;color:#666;font-size:11px}.menu-row.selected{background:#eaf1e4;outline:2px solid #73936b;outline-offset:-2px;font-weight:900}.menu-row:disabled{opacity:.48}.menu-row:focus-visible,.tab:focus-visible,.action:focus-visible{outline:3px solid #89ad7b;outline-offset:2px}.order-current{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid #d7d3c6;padding:10px;margin-top:12px;background:#f9f8ef;font-size:12px}.order-current b{font-size:11px}.order-current .chosen{font-weight:900}.order-current .price{font-size:11px;color:#73756a}.order-actions{display:flex;gap:8px;margin-top:10px}.action{border:0;border-radius:10px;padding:11px 14px;font-weight:900}.primary{background:var(--deep);color:white;flex:1}.secondary{background:#efefe5;color:#596451;border:1px solid #d7d8cb}.action:disabled{opacity:.4;cursor:not-allowed}.feedback{margin-top:10px;padding:11px 12px;background:#f0efe5;border-radius:10px;color:#64695d;font-size:12px;line-height:1.6;min-height:45px}.feedback.bad{background:#fff0ed;color:#a3483f}.feedback.good{background:#eaf4e5;color:#386b3c}.stepbar{display:flex;gap:5px;margin:13px 0 4px}.stepdot{height:6px;flex:1;border-radius:9px;background:#e4e4da}.stepdot.done{background:#6c9661}.stepdot.current{background:#d4aa4d}
+.side h3{font-size:15px;margin:0 0 10px}.receipt-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:start;padding:9px 0;border-bottom:1px dashed #d7d4c8;font-size:11px}.receipt-row:last-child{border-bottom:0}.receipt-row .no{color:#8a8b80}.receipt-row .name{font-weight:800}.receipt-row .value{color:#777;text-align:right;max-width:125px}.receipt-row.active .name{color:var(--green)}.receipt-row.done .no{color:#3f8147;font-weight:900}.total{border-top:2px solid #333;margin-top:9px;padding-top:9px;display:flex;justify-content:space-between;font-weight:950;font-size:13px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}.stat{background:#f0f1e8;padding:10px;border-radius:11px}.stat small{display:block;color:#777;font-size:10px}.stat b{font-size:20px}.note{font-size:11px;color:#74776d;line-height:1.65;margin-top:13px}.finish{display:none;background:#eaf4e5;border:1px solid #cbdcc4;padding:13px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.7}.finish.show{display:block}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:2}}@media(max-width:520px){.app{padding:15px 10px 35px}.panel{padding:12px}.menu-grid{grid-template-columns:1fr}.paper-title{letter-spacing:.45em}.plantbox{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main class="app">
-<header class="top"><div class="logo">🌱 초록이네 ATP 가게</div><span class="badge">BIOLOGY MINI GAME · 02</span></header>
-<h1>식물 손님에게<br><span style="color:#4e8c50">에너지를 배달하자!</span></h1>
-<p class="lead">세포 안의 발전소가 제대로 작동하도록 필요한 물질을 알맞은 위치에 공급해 주세요. 재료를 드래그해서 칸에 놓고, 6개 주문을 모두 맞히면 식물이 활력을 되찾습니다!</p>
-<nav class="modebar"><button class="mode active" id="oxMode">🍃 산화적 인산화</button><button class="mode" id="photoMode">☀️ 광인산화</button></nav>
-<div class="grid">
+<header class="top"><div class="brand">🌱 초록이네 ATP 가게</div><span class="badge">BIOLOGY ORDER GAME</span></header>
+<h1>초록이의 에너지 주문서</h1>
+<p class="lead">분식집 주문서처럼 필요한 항목을 하나씩 골라 주문해 주세요. 올바른 메뉴를 주문하면 다음 단계로 넘어가고, 잘못 주문하면 초록이가 힘들어해요!</p>
+<nav class="tabs"><button class="tab active" id="oxTab" type="button">🍃 산화적 인산화</button><button class="tab" id="photoTab" type="button">☀️ 광인산화</button></nav>
+<div class="layout">
 <section class="panel">
- <div class="panelhead"><div><h2 id="missionTitle">미토콘드리아 주문서</h2><div class="hint" id="missionSubtitle">잎과 뿌리 세포의 미토콘드리아가 에너지를 기다리고 있어요.</div></div><span class="counter" id="round">ROUND 1 / 2</span></div>
- <div class="game">
-  <div class="scene">
-   <svg class="labsvg" viewBox="0 0 420 280" role="img" aria-label="화분 속 식물 캐릭터와 에너지 상태">
-    <defs><linearGradient id="pot" x2="0" y2="1"><stop stop-color="#d99b65"/><stop offset="1" stop-color="#a96845"/></linearGradient><linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#9acb63"/><stop offset="1" stop-color="#3f914f"/></linearGradient></defs>
-    <ellipse cx="207" cy="252" rx="140" ry="14" fill="#9dbb82" opacity=".3"/>
-    <path d="M138 183 L276 183 L259 250 Q207 270 155 250Z" fill="url(#pot)" stroke="#945c41" stroke-width="3"/><path d="M132 180 Q207 194 282 180 L276 198 Q205 209 138 198Z" fill="#e9b47c" stroke="#945c41" stroke-width="3"/><path d="M151 188 Q207 198 264 188" fill="none" stroke="#f5d2a4" stroke-width="3"/>
-    <path d="M207 185 Q205 142 205 96" stroke="#438849" stroke-width="9" stroke-linecap="round"/>
-    <g id="plantFace" class="plant">
-      <path d="M204 144 C150 144 119 110 130 78 C174 70 201 95 204 144Z" fill="url(#leaf)" stroke="#367c43" stroke-width="3"/>
-      <path d="M207 119 C215 70 260 45 293 64 C290 105 257 130 207 119Z" fill="url(#leaf)" stroke="#367c43" stroke-width="3"/>
-      <path d="M204 144 Q168 112 140 87 M209 115 Q247 80 280 69" stroke="#d6ed9b" stroke-width="3" fill="none"/>
-      <path d="M205 100 Q177 64 188 34 Q218 23 234 48 Q233 81 205 100Z" fill="#85bd55" stroke="#367c43" stroke-width="3"/>
-      <ellipse cx="191" cy="158" rx="37" ry="30" fill="#d5ed9f" stroke="#5d9e53" stroke-width="2"/>
-      <g id="faceHappy"><ellipse cx="180" cy="155" rx="4" ry="6" fill="#344b35"/><ellipse cx="206" cy="155" rx="4" ry="6" fill="#344b35"/><path d="M183 169 Q193 180 204 168" stroke="#486d3e" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-      <g id="faceSad" style="display:none"><path d="M174 157 Q181 150 187 157 M200 157 Q207 150 213 157" stroke="#344b35" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M184 175 Q194 165 204 175" stroke="#486d3e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M215 159 Q225 165 217 171" stroke="#69aee0" stroke-width="3" fill="none"/></g>
-    </g>
-    <g id="sparkles" fill="#e6b94e"><path d="M73 63 L78 77 L92 82 L78 87 L73 102 L68 87 L54 82 L68 77Z"/><path d="M333 105 L337 116 L348 120 L337 124 L333 135 L329 124 L318 120 L329 116Z"/><circle cx="320" cy="48" r="4"/></g>
-    <text x="207" y="16" font-size="11" fill="#66815a" text-anchor="middle" font-weight="800">ENERGY PLANT</text>
-   </svg>
-   <div class="speech"><b id="plantName">초록이</b><br><span id="speechText">안녕! 내 세포 발전소에 필요한 재료를 주문할게. 알맞은 재료를 가져다줘!</span></div>
-  </div>
-  <div class="dropzone" id="dropzone" aria-label="물질을 놓는 주문 칸"></div>
-  <div class="inventory"><h3>🧺 재료 선반</h3><p>재료를 해당 주문 칸으로 드래그하세요. 터치 기기에서는 재료를 한 번 누른 뒤 칸을 누르면 됩니다.</p><div class="items" id="items"></div></div>
-  <div class="controls"><button class="primary" id="serve">주문 확인하기 ✓</button><button class="secondary" id="clear">다시 담기</button></div>
-  <div class="status" id="status" aria-live="polite">주문서를 확인하고 재료를 하나씩 배달해 주세요.</div>
+ <div class="panelhead"><h2 id="processTitle">산화적 인산화 주문</h2><span class="pill" id="stepCount">1 / 6 단계</span></div>
+ <div class="stepbar" id="stepbar"></div>
+ <div class="plantbox"><div class="plant" id="plant">🌿</div><div class="speech"><b>초록이의 요청</b><br><span id="speech">안녕! 먼저 내 에너지 발전소가 어디 있는지 주문해 줘!</span></div></div>
+ <div class="panelhead"><h2 id="taskTitle">첫 번째 주문 · 일어나는 장소</h2><span class="pill">메뉴에서 하나 선택</span></div>
+ <p class="lead" style="font-size:12px;margin:5px 0 8px" id="taskDesc">전자 전달계가 작동하는 장소를 골라 주세요.</p>
+ <div class="orderpaper">
+  <div class="paper-title">주 문 서</div><div class="paper-sub">CHOCOBI BIOLOGY SNACK BAR</div>
+  <div class="paper-meta"><span id="paperProcess">구분 : 산화적 인산화</span><span id="paperNo">NO. 001</span></div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <div class="sectionbar">선 택 한 주 문</div>
+  <div class="order-current"><b id="currentNo">01</b><span class="chosen" id="selectedText">아직 메뉴를 선택하지 않았어요.</span><span class="price" id="selectedPrice">-</span></div>
+  <div class="order-actions"><button class="action secondary" id="cancel" type="button">선택 취소</button><button class="action primary" id="submit" type="button" disabled>주문 넣기 ✓</button></div>
  </div>
+ <div class="feedback" id="feedback" aria-live="polite">메뉴에서 정답이라고 생각하는 항목을 선택한 뒤 주문을 넣어 주세요.</div>
+ <div class="finish" id="finish"></div>
 </section>
-<aside class="panel">
- <div class="panelhead"><div><h2>📋 오늘의 주문</h2><div class="hint">6개 항목의 정답을 모두 맞혀 보세요.</div></div><span class="counter">6 ITEMS</span></div>
- <div class="order" id="orderList"></div>
- <div class="meter"><div class="metric"><span>ATP 에너지</span><b id="energy">0</b></div><div class="metric"><span>정답 수</span><b id="correct">0/6</b></div><div class="metric"><span>가게 평판</span><b id="stars">☆☆☆</b></div></div>
- <div class="hint" style="margin-top:14px">💡 <b>힌트</b><br><span id="hint">산화적 인산화에서는 전자 전달계가 미토콘드리아 내막에 있어요.</span></div>
- <div class="controls"><button class="secondary" style="width:100%" id="resetAll">처음부터 다시 하기 ↻</button></div>
- <div class="hint" style="margin-top:12px">학습 메모: 게임의 ATP 점수는 실제 ATP 분자 수가 아니라 학습용 점수입니다. 식물세포는 미토콘드리아에서 산화적 인산화를 하고, 빛을 받는 엽록체에서는 광인산화를 합니다.</div>
+<aside class="panel side">
+ <h3>🧾 누적 주문 내역</h3><div id="receipt"></div>
+ <div class="total"><span>주문 진행도</span><span id="totalProgress">0 / 6</span></div>
+ <div class="stats"><div class="stat"><small>ATP 에너지 점수</small><b id="energy">0</b></div><div class="stat"><small>초록이 컨디션</small><b id="mood">🙂</b></div></div>
+ <p class="note">주문은 한 단계씩 진행됩니다. 정답 메뉴를 선택해 주문을 넣으면 영수증에 기록되고 다음 항목이 열립니다. 오답 주문은 기록되지 않으며 다시 고를 수 있어요.</p>
+ <button class="action secondary" id="restart" type="button" style="width:100%;margin-top:10px">이 과정 처음부터 ↻</button>
 </aside>
 </div>
 </main>
-<div class="overlay" id="introModal"><div class="modal"><h2>🌿 초록이의 에너지 가게에 오신 걸 환영해요!</h2><p>초록이는 지금 세포 에너지가 필요한 식물 손님이에요. 주문서에는 장소, 전자 공급원, 최종 전자수용체, 환원 생성물, H⁺ 이동 방향, ATP 합성 위치가 적혀 있어요.<br><br><b>재료를 드래그해서 각 칸에 놓고 주문 확인하기를 눌러 주세요.</b> 틀린 재료를 놓으면 초록이가 어지럽고 힘들어하는 애니메이션이 나오고, 어떤 점을 고쳐야 하는지 알려줄 거예요. 주문을 모두 맞히면 활짝 웃으며 에너지를 얻습니다!</p><button class="primary" id="start">가게 문 열기 🍃</button></div></div>
-<div class="overlay hidden" id="finishModal"><div class="modal"><h2>🏆 두 가지 발전소 복구 성공!</h2><p>축하해요! 산화적 인산화와 광인산화의 물질 공급을 모두 완료했어요.<br><br><b>산화적 인산화:</b> NADH·FADH₂가 전자를 제공하고 O₂가 최종 전자수용체가 되어 H₂O가 생성됩니다.<br><b>광인산화:</b> 물이 전자를 제공하고 NADP⁺가 최종 전자수용체가 되어 NADPH가 생성됩니다.<br><br>두 과정 모두 H⁺의 농도 기울기를 이용해 ATP를 합성하지만, 장소와 H⁺의 이동 방향은 서로 달라요.</p><button class="primary" id="closeFinish">계속 플레이하기</button></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const stages=[
-{title:"미토콘드리아 주문서",subtitle:"세포 호흡의 산화적 인산화에 필요한 재료를 배달해 주세요.",hint:"산화적 인산화의 전자 전달계는 미토콘드리아 내막(크리스타)에 있어요.",speech:"세포 호흡 발전기를 켜고 싶어! 여섯 가지 재료를 정확히 배달해 줘!",fields:[
-{label:"일어나는 장소",answer:"미토콘드리아 내막(크리스타)",choices:["미토콘드리아 내막(크리스타)","미토콘드리아 기질","세포질","엽록체 틸라코이드 막"]},
-{label:"전자 공급원",answer:"NADH와 FADH₂",choices:["NADH와 FADH₂","물(H₂O)","산소(O₂)","NADP⁺"]},
-{label:"최종 전자수용체",answer:"산소(O₂)",choices:["산소(O₂)","이산화탄소(CO₂)","물(H₂O)","NADH"]},
-{label:"환원되어 생성되는 물질",answer:"물(H₂O)",choices:["물(H₂O)","산소(O₂)","NADPH","포도당"]},
-{label:"양성자의 확산 방향",answer:"막 사이 공간 → 기질",choices:["막 사이 공간 → 기질","기질 → 막 사이 공간","기질 → 세포질","세포질 → 막 사이 공간"]},
-{label:"ATP 합성 위치",answer:"내막의 ATP 합성효소, 기질 쪽",choices:["내막의 ATP 합성효소, 기질 쪽","막 사이 공간","미토콘드리아 외막","세포질"]}],
-materials:["미토콘드리아 내막(크리스타)","미토콘드리아 기질","세포질","엽록체 틸라코이드 막","NADH와 FADH₂","물(H₂O)","산소(O₂)","NADP⁺","이산화탄소(CO₂)","NADH","NADPH","포도당","막 사이 공간 → 기질","기질 → 막 사이 공간","기질 → 세포질","세포질 → 막 사이 공간","내막의 ATP 합성효소, 기질 쪽","막 사이 공간","미토콘드리아 외막","세포질"],
-explain:"NADH와 FADH₂가 전자를 전자 전달계에 공급합니다. 산소(O₂)는 최종 전자수용체로 전자와 H⁺를 받아 물(H₂O)로 환원됩니다. H⁺는 막 사이 공간에서 기질로 이동하고, ATP 합성효소는 미토콘드리아 내막에 있으며 ATP는 기질 쪽에서 만들어집니다."},
-{title:"엽록체 주문서",subtitle:"빛에너지를 이용하는 비순환적 광인산화에 필요한 재료를 배달해 주세요.",hint:"광인산화에서는 물의 광분해가 전자 공급원이고, NADP⁺가 최종 전자수용체예요.",speech:"햇빛 발전기를 가동하고 싶어! 이번에는 엽록체에 알맞은 재료를 배달해 줘!",fields:[
-{label:"일어나는 장소",answer:"엽록체 틸라코이드 막",choices:["엽록체 틸라코이드 막","엽록체 스트로마","미토콘드리아 내막","세포질"]},
-{label:"전자 공급원",answer:"물(H₂O)",choices:["물(H₂O)","NADH와 FADH₂","산소(O₂)","이산화탄소(CO₂)"]},
-{label:"최종 전자수용체",answer:"NADP⁺",choices:["NADP⁺","산소(O₂)","물(H₂O)","NADH"]},
-{label:"환원되어 생성되는 물질",answer:"NADPH",choices:["NADPH","물(H₂O)","산소(O₂)","ATP"]},
-{label:"양성자의 확산 방향",answer:"틸라코이드 내부 → 스트로마",choices:["틸라코이드 내부 → 스트로마","스트로마 → 틸라코이드 내부","스트로마 → 세포질","세포질 → 틸라코이드 내부"]},
-{label:"ATP 합성 위치",answer:"틸라코이드 막의 ATP 합성효소, 스트로마 쪽",choices:["틸라코이드 막의 ATP 합성효소, 스트로마 쪽","틸라코이드 내부","엽록체 외막","미토콘드리아 기질"]}],
-materials:["엽록체 틸라코이드 막","엽록체 스트로마","미토콘드리아 내막","세포질","물(H₂O)","NADH와 FADH₂","산소(O₂)","이산화탄소(CO₂)","NADP⁺","NADH","ATP","NADPH","틸라코이드 내부 → 스트로마","스트로마 → 틸라코이드 내부","스트로마 → 세포질","세포질 → 틸라코이드 내부","틸라코이드 막의 ATP 합성효소, 스트로마 쪽","틸라코이드 내부","엽록체 외막","미토콘드리아 기질"],
-explain:"물(H₂O)의 광분해로 전자가 공급되고 산소(O₂)가 부산물로 방출됩니다. 전자는 광계 II와 전자 전달계를 거쳐 광계 I로 이동한 뒤 NADP⁺에 전달되어 NADPH가 생성됩니다. H⁺는 틸라코이드 내부에서 스트로마로 이동하고, ATP 합성효소는 틸라코이드 막에 있으며 ATP는 스트로마 쪽에서 합성됩니다."}
+const steps=[
+{key:"ox",name:"산화적 인산화",items:[
+{task:"일어나는 장소",desc:"전자 전달계와 ATP 합성효소가 있는 장소를 주문해 주세요.",speech:"먼저 내 세포 발전소가 어디 있는지 알려줘!",answer:"미토콘드리아 내막(크리스타)",choices:["미토콘드리아 내막(크리스타)","미토콘드리아 기질","세포질","엽록체 틸라코이드 막"],explain:"산화적 인산화의 전자 전달계와 ATP 합성효소는 미토콘드리아 내막에 있어요. 내막의 주름진 부분을 크리스타라고 합니다."},
+{task:"전자 공급원",desc:"전자 전달계에 전자를 전달하는 물질을 주문해 주세요.",speech:"좋아! 이제 전기를 만들 전자를 가져다줘!",answer:"NADH와 FADH₂",choices:["NADH와 FADH₂","물(H₂O)","산소(O₂)","NADP⁺"],explain:"NADH와 FADH₂가 세포 호흡 과정에서 얻은 고에너지 전자를 전자 전달계에 공급합니다."},
+{task:"최종 전자수용체",desc:"전자 전달계의 마지막에서 전자를 받는 물질을 골라 주세요.",speech:"전자를 마지막으로 받아줄 손님도 필요해!",answer:"산소(O₂)",choices:["산소(O₂)","이산화탄소(CO₂)","물(H₂O)","NADH"],explain:"산소(O₂)가 최종 전자수용체입니다. 전자와 H⁺를 받아 환원됩니다."},
+{task:"환원되어 생성되는 물질",desc:"산소가 전자와 H⁺를 받으면 만들어지는 물질을 골라 주세요.",speech:"산소가 전자를 받으면 어떤 물질이 되는 거지?",answer:"물(H₂O)",choices:["물(H₂O)","산소(O₂)","NADPH","포도당"],explain:"산소는 전자와 H⁺를 받아 물(H₂O)로 환원됩니다."},
+{task:"양성자(H⁺)의 확산 방향",desc:"농도 기울기를 따라 H⁺가 ATP 합성효소를 통과하는 방향을 골라 주세요.",speech:"양성자들이 어느 쪽으로 돌아가야 할까?",answer:"막 사이 공간 → 기질",choices:["막 사이 공간 → 기질","기질 → 막 사이 공간","기질 → 세포질","세포질 → 막 사이 공간"],explain:"H⁺는 막 사이 공간에서 미토콘드리아 기질로 확산합니다. 이 흐름이 ATP 합성에 필요한 에너지를 제공합니다."},
+{task:"ATP 합성 위치",desc:"ATP 합성효소의 위치와 ATP가 만들어지는 쪽을 골라 주세요.",speech:"마지막이야! ATP를 만드는 기계는 어디에 있을까?",answer:"내막의 ATP 합성효소 · 기질 쪽",choices:["내막의 ATP 합성효소 · 기질 쪽","막 사이 공간","미토콘드리아 외막","세포질"],explain:"ATP 합성효소는 미토콘드리아 내막에 있고, ATP는 기질 쪽에서 합성됩니다."}
+]},
+{key:"photo",name:"광인산화",items:[
+{task:"일어나는 장소",desc:"광계와 전자 전달계가 놓여 있는 장소를 주문해 주세요.",speech:"이번에는 햇빛 발전소야! 어디에 있는지 찾아줘!",answer:"엽록체 틸라코이드 막",choices:["엽록체 틸라코이드 막","엽록체 스트로마","미토콘드리아 내막","세포질"],explain:"광인산화의 광계와 전자 전달계, ATP 합성효소는 엽록체 틸라코이드 막에 있어요."},
+{task:"전자 공급원",desc:"비순환적 광인산화에서 전자를 공급하는 물질을 골라 주세요.",speech:"빛을 받으면 전자는 어디서 오는 걸까?",answer:"물(H₂O)",choices:["물(H₂O)","NADH와 FADH₂","산소(O₂)","이산화탄소(CO₂)"],explain:"비순환적 광인산화에서는 물의 광분해로 전자가 공급되고 산소와 H⁺도 생성됩니다."},
+{task:"최종 전자수용체",desc:"광계 I 이후 전자를 받아들이는 물질을 골라 주세요.",speech:"전달된 전자를 마지막에 누가 받을까?",answer:"NADP⁺",choices:["NADP⁺","산소(O₂)","물(H₂O)","NADH"],explain:"NADP⁺가 최종 전자수용체로 전자를 받아 환원됩니다."},
+{task:"환원되어 생성되는 물질",desc:"NADP⁺가 전자와 H⁺를 받으면 만들어지는 물질을 골라 주세요.",speech:"NADP⁺가 환원되면 어떤 물질이 될까?",answer:"NADPH",choices:["NADPH","물(H₂O)","산소(O₂)","ATP"],explain:"NADP⁺는 전자와 H⁺를 받아 NADPH로 환원됩니다."},
+{task:"양성자(H⁺)의 확산 방향",desc:"틸라코이드 내부에 축적된 H⁺가 이동하는 방향을 골라 주세요.",speech:"틸라코이드 안쪽의 양성자들은 어디로 움직일까?",answer:"틸라코이드 내부 → 스트로마",choices:["틸라코이드 내부 → 스트로마","스트로마 → 틸라코이드 내부","스트로마 → 세포질","세포질 → 틸라코이드 내부"],explain:"H⁺는 농도 기울기를 따라 틸라코이드 내부에서 스트로마로 확산합니다."},
+{task:"ATP 합성 위치",desc:"ATP 합성효소의 위치와 ATP가 만들어지는 쪽을 골라 주세요.",speech:"마지막 주문! ATP는 어느 쪽에서 만들어질까?",answer:"틸라코이드 막의 ATP 합성효소 · 스트로마 쪽",choices:["틸라코이드 막의 ATP 합성효소 · 스트로마 쪽","틸라코이드 내부","엽록체 외막","미토콘드리아 기질"],explain:"ATP 합성효소는 틸라코이드 막에 있고, ATP는 스트로마 쪽에서 합성됩니다."}
+]}
 ];
-let stage=0,placed={},selected=null,failed=false,finished=[false,false],points=0;
-const esc=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+let mode=0,index=0,selected=null,done=[0,0],energy=[0,0],badCount=0;
 function render(){
- const s=stages[stage];$("missionTitle").textContent=s.title;$("missionSubtitle").textContent=s.subtitle;$("hint").textContent=s.hint;$("speechText").textContent=s.speech;$("round").textContent="ROUND "+(stage+1)+" / 2";
- $("oxMode").classList.toggle("active",stage===0);$("photoMode").classList.toggle("active",stage===1);
- $("dropzone").innerHTML=s.fields.map((f,i)=>{const v=placed[i];return '<div class="slot '+(v?'filled':'')+'" data-slot="'+i+'"><strong>'+ (i+1)+'. '+esc(f.label)+'</strong>'+(v?'<span class="placed">'+esc(v)+'</span><button class="remove" data-remove="'+i+'">빼기</button>':'<small>재료를 놓아주세요</small>')+'</div>'}).join("");
- const used=Object.values(placed);
- $("items").innerHTML=s.materials.map((m,i)=>'<button class="item '+(used.includes(m)?'used':'')+(selected===m?' selected':'')+'" draggable="'+(!used.includes(m))+'" data-item="'+i+'" data-value="'+esc(m)+'" '+(used.includes(m)?'disabled':'')+'>'+esc(m)+'</button>').join("");
- $("orderList").innerHTML=s.fields.map((f,i)=>'<div class="orderline"><span>'+(i+1)+'. '+esc(f.label)+'</span><span class="mark '+(placed[i]?'ready':'pending')+'">'+(placed[i]?'재료 도착':'대기 중')+'</span></div>').join("");
- $("energy").textContent=finished[stage]?"100":String(Math.max(0,Math.round(Object.keys(placed).length/6*45)));$("correct").textContent=(finished[stage]?"6":String(Object.keys(placed).length))+"/6";$("stars").textContent=finished[stage]?"★★★": "★☆☆";
- $("serve").disabled=finished[stage];$("serve").textContent=finished[stage]?"배달 완료 ✓":"주문 확인하기 ✓";$("status").className="status";$("status").textContent=finished[stage]?"주문 완료! 초록이가 활력을 되찾았어요.":"주문서를 확인하고 재료를 하나씩 배달해 주세요.";
- $("faceHappy").style.display="";$("faceSad").style.display="none";$("plantFace").classList.remove("sad","happy");
+ const group=steps[mode],item=group.items[index];$("processTitle").textContent=group.name+" 주문";$("stepCount").textContent=(index+1)+" / 6 단계";$("paperProcess").textContent="구분 : "+group.name;$("paperNo").textContent="NO. "+String(index+1).padStart(3,"0");$("currentNo").textContent=String(index+1).padStart(2,"0");
+ $("taskTitle").textContent="주문 "+(index+1)+" · "+item.task;$("taskDesc").textContent=item.desc;$("speech").textContent=item.speech;
+ $("oxTab").classList.toggle("active",mode===0);$("photoTab").classList.toggle("active",mode===1);
+ $("stepbar").innerHTML=group.items.map((_,i)=>'<span class="stepdot '+(i<index?"done":i===index?"current":"")+'"></span>').join("");
+ const labels=["분식류","국물류","김밥류","식사류"];const list=item.choices;
+ $("menuGrid").innerHTML='<div class="menu-section"><div class="sectionbar">'+labels[index%4]+'</div>'+list.slice(0,2).map((x,i)=>row(x,i)).join("")+'</div><div class="menu-section"><div class="sectionbar">'+(index===0?"장소 메뉴":index===1?"전자 메뉴":index===2?"수용체 메뉴":"선택 메뉴")+'</div>'+list.slice(2).map((x,i)=>row(x,i+2)).join("")+'</div>';
+ $("selectedText").textContent=selected||"아직 메뉴를 선택하지 않았어요.";$("selectedPrice").textContent=selected?"선택":"-";$("submit").disabled=!selected;
+ $("feedback").className="feedback";$("feedback").textContent="메뉴에서 하나를 선택한 뒤 [주문 넣기]를 눌러 주세요.";
+ $("plant").className="plant";$("plant").textContent="🌿";$("mood").textContent="🙂";
+ $("receipt").innerHTML=group.items.map((x,i)=>'<div class="receipt-row '+(i<index?"done":i===index?"active":"")+'"><span class="no">'+(i<index?"✓":String(i+1).padStart(2,"0"))+'</span><span class="name">'+x.task+'</span><span class="value">'+(i<index?x.answer:(i===index?"주문 중":"대기"))+'</span></div>').join("");
+ $("totalProgress").textContent=index+" / 6";$("energy").textContent=energy[mode];
+ $("finish").classList.remove("show");
 }
-function setStatus(text,type){$("status").textContent=text;$("status").className="status "+(type||"");}
-function failAnimation(wrong){
- $("plantFace").classList.remove("happy");$("plantFace").classList.add("sad");$("faceHappy").style.display="none";$("faceSad").style.display="";
- document.querySelectorAll(".slot").forEach((el,i)=>{el.classList.toggle("wrong",wrong.includes(i));});
- setStatus("어라, 초록이가 힘들어해요! 😵‍💫 "+wrong.map(i=>stages[stage].fields[i].label+"에 들어갈 재료를 다시 확인해 주세요.").join(" "), "bad");
- setTimeout(()=>{document.querySelectorAll(".slot").forEach(el=>el.classList.remove("wrong"));},1200);
-}
-function clearPlant(){ $("plantFace").classList.remove("sad");$("faceHappy").style.display="";$("faceSad").style.display="none";}
-function place(slot,value){
- if(finished[stage])return;
- const f=stages[stage].fields[slot];if(!f)return;
- if(Object.values(placed).includes(value)){setStatus("같은 재료는 한 칸에만 놓을 수 있어요. 다른 재료를 골라주세요.","bad");return;}
- placed[slot]=value;selected=null;clearPlant();render();setStatus("재료가 도착했어요. 다른 주문도 채운 뒤 확인해 주세요.");
-}
-$("items").addEventListener("dragstart",e=>{const b=e.target.closest("[data-value]");if(!b||b.disabled)return;e.dataTransfer.setData("text/plain",b.dataset.value);e.dataTransfer.effectAllowed="move";b.classList.add("dragging");});
-$("items").addEventListener("dragend",e=>{e.target.closest(".item")?.classList.remove("dragging")});
-$("dropzone").addEventListener("dragover",e=>{const slot=e.target.closest("[data-slot]");if(slot){e.preventDefault();slot.classList.add("over")}});
-$("dropzone").addEventListener("dragleave",e=>e.target.closest("[data-slot]")?.classList.remove("over"));
-$("dropzone").addEventListener("drop",e=>{const slot=e.target.closest("[data-slot]");if(!slot)return;e.preventDefault();slot.classList.remove("over");place(Number(slot.dataset.slot),e.dataTransfer.getData("text/plain"));});
-$("items").addEventListener("click",e=>{const b=e.target.closest("[data-value]");if(!b||b.disabled)return;selected=selected===b.dataset.value?null:b.dataset.value;document.querySelectorAll(".item").forEach(x=>x.classList.toggle("selected",x.dataset.value===selected));if(selected)setStatus("재료를 골랐어요. 이제 알맞은 주문 칸을 눌러 배달하세요.");});
-$("dropzone").addEventListener("click",e=>{const rem=e.target.closest("[data-remove]");if(rem){delete placed[rem.dataset.remove];render();setStatus("재료를 다시 선반으로 돌려보냈어요.");return;}const slot=e.target.closest("[data-slot]");if(slot&&selected){place(Number(slot.dataset.slot),selected);}});
-$("serve").addEventListener("click",()=>{
- const s=stages[stage];const missing=s.fields.map((f,i)=>i).filter(i=>!placed[i]);if(missing.length){setStatus("아직 배달되지 않은 주문이 "+missing.length+"개 있어요. 모든 칸을 채워 주세요.","bad");return;}
- const wrong=s.fields.map((f,i)=>i).filter(i=>placed[i]!==f.answer);
- if(wrong.length){failAnimation(wrong);return;}
- finished[stage]=true;points+=100;$("plantFace").classList.remove("sad");$("plantFace").classList.add("happy");$("faceHappy").style.display="";$("faceSad").style.display="none";
- $("energy").textContent="100";$("correct").textContent="6/6";$("stars").textContent="★★★";
- $("orderList").innerHTML=s.fields.map((f,i)=>'<div class="orderline"><span>'+(i+1)+'. '+esc(f.label)+'</span><span class="mark ready">✓ '+esc(f.answer)+'</span></div>').join("");
- $("serve").disabled=true;$("serve").textContent="배달 완료 ✓";
- setStatus("완벽해요! 🎉 여섯 가지 재료가 모두 정확합니다. 초록이가 에너지를 얻고 활짝 웃어요!","good");
- $("speechText").textContent="우와, 몸에 힘이 돌아왔어! 정확한 배달 고마워! 🌟";
- const msg=document.createElement("div");msg.className="status good";msg.style.marginTop="8px";msg.innerHTML="<b>🔬 과학 해설</b><br>"+s.explain;$("status").after(msg);
- if(stage===0){const b=document.createElement("button");b.className="primary";b.id="goNext";b.style.marginTop="10px";b.textContent="다음 손님: 엽록체로 이동 ☀️";$("status").after(b);b.onclick=()=>{stage=1;placed={};selected=null;document.querySelectorAll("#status ~ .status").forEach(x=>x.remove());$("goNext")?.remove();render();};}
- else $("finishModal").classList.remove("hidden");
+function row(value,n){return '<button type="button" class="menu-row '+(selected===value?"selected":"")+'" data-choice="'+n+'"><span>'+value+'</span><span class="price">'+(n%2===0?"2,000":"2,500")+'</span></button>'}
+$("menuGrid").addEventListener("click",e=>{const b=e.target.closest("[data-choice]");if(!b)return;selected=steps[mode].items[index].choices[Number(b.dataset.choice)];document.querySelectorAll(".menu-row").forEach(x=>x.classList.toggle("selected",x===b));$("selectedText").textContent=selected;$("selectedPrice").textContent="선택됨";$("submit").disabled=false;$("feedback").className="feedback";$("feedback").textContent="「"+selected+"」 메뉴를 골랐어요. 주문을 넣을까요?";});
+$("cancel").addEventListener("click",()=>{selected=null;render();});
+$("submit").addEventListener("click",()=>{
+ if(!selected)return;const item=steps[mode].items[index];
+ if(selected!==item.answer){badCount++;$("plant").className="plant sad";$("plant").textContent="🥀";$("mood").textContent="😵";$("feedback").className="feedback bad";$("feedback").textContent="잘못된 주문이에요! 초록이가 힘들어하고 있어요. "+item.task+"에 맞는 메뉴를 다시 골라 주세요.";return;}
+ energy[mode]+=10;done[mode]++;$("plant").className="plant happy";$("plant").textContent="🌻";$("mood").textContent="😄";$("feedback").className="feedback good";$("feedback").textContent="주문 성공! "+item.explain;
+ $("selectedText").textContent=selected+" ✓";$("submit").disabled=true;$("cancel").disabled=true;
+ $("receipt").innerHTML=steps[mode].items.map((x,i)=>'<div class="receipt-row '+(i<=index?"done":"")+'"><span class="no">'+(i<=index?"✓":String(i+1).padStart(2,"0"))+'</span><span class="name">'+x.task+'</span><span class="value">'+(i<=index?x.answer:"대기")+'</span></div>').join("");
+ $("totalProgress").textContent=(index+1)+" / 6";$("energy").textContent=energy[mode];
+ $("stepbar").children[index].className="stepdot done";
+ $("submit").textContent="주문 완료 ✓";
+ setTimeout(()=>{
+  $("cancel").disabled=false;
+  if(index<5){index++;selected=null;render();$("feedback").className="feedback good";$("feedback").textContent="앞 주문이 접수됐어요! 다음 항목을 주문해 주세요.";}
+  else if(mode===0){$("finish").classList.add("show");$("finish").innerHTML="<b>🍃 산화적 인산화 주문 완료!</b><br>6가지 주문이 모두 접수됐어요. 이제 광인산화 메뉴도 주문해 볼까요? <button class='action primary' id='nextProcess' type='button' style='margin-top:9px;width:100%'>광인산화 주문하러 가기 ☀️</button>";$("nextProcess").onclick=()=>{mode=1;index=0;selected=null;render();};}
+  else{$("finish").classList.add("show");$("finish").innerHTML="<b>🏆 모든 주문 완료!</b><br>산화적 인산화와 비순환적 광인산화의 주문을 모두 성공했어요. 두 과정의 차이를 잘 구분했어요!";$("speech").textContent="덕분에 에너지가 가득 찼어! 정말 고마워!";$("plant").textContent="🌳";}
+ },850);
 });
-$("clear").addEventListener("click",()=>{if(finished[stage])return;placed={};selected=null;clearPlant();render();setStatus("주문 칸을 비웠어요. 다시 재료를 배달해 주세요.");});
-$("oxMode").addEventListener("click",()=>{stage=0;placed={};selected=null;render();});
-$("photoMode").addEventListener("click",()=>{stage=1;placed={};selected=null;render();});
-$("resetAll").addEventListener("click",()=>{stage=0;placed={};selected=null;finished=[false,false];points=0;document.querySelectorAll("#status ~ .status").forEach(x=>x.remove());$("goNext")?.remove();$("finishModal").classList.add("hidden");render();setStatus("새 주문이 시작됐어요. 초록이를 도와주세요!");});
-$("start").addEventListener("click",()=>$("introModal").classList.add("hidden"));
-$("closeFinish").addEventListener("click",()=>$("finishModal").classList.add("hidden"));
+function switchMode(n){mode=n;index=0;selected=null;render();}
+$("oxTab").addEventListener("click",()=>switchMode(0));$("photoTab").addEventListener("click",()=>switchMode(1));
+$("restart").addEventListener("click",()=>{index=0;selected=null;energy[mode]=0;done[mode]=0;render();});
 render();
 })();
 </script>
-</body></html>
+</body>
+</html>
