@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18233b">
+<title>짱구의 독일어 교실 | Lektion 6</title>
+<style>
+:root{--navy:#18233b;--ink:#20283a;--muted:#68738a;--paper:#fffdf8;--line:#e8e8ee;--orange:#f59e0b;--green:#16845b;--red:#c94d56;--blue:#4169a8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#ffe9c7 0,transparent 32%),radial-gradient(circle at 95% 90%,#dce8ff 0,transparent 35%),#f3f5fa;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding:24px}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.app{max-width:760px;margin:auto;background:var(--paper);border:1px solid #ffffff;border-radius:26px;overflow:hidden;box-shadow:0 24px 70px #1b29401c}
+header{background:var(--navy);color:white;padding:25px 28px;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #ffffff0d;border-radius:50%;right:-45px;top:-90px}
+.kicker{font-size:11px;letter-spacing:2px;color:#ffd58a;font-weight:800}.brand{font-size:clamp(25px,5vw,36px);font-weight:900;margin:7px 0}.sub{color:#cbd5e1;font-size:14px}.header-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;font-weight:800;border-radius:999px;padding:7px 11px;background:#ffffff18;color:#ffe4b5}
+main{padding:26px}.screen{display:none}.screen.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:24px;margin:0 0 8px}p{line-height:1.65}.muted{color:var(--muted)}.hero{background:#fff5e5;border:1px solid #f5dfbc;border-radius:20px;padding:23px;margin:18px 0}.hero .big{font-size:48px}.hero h2{margin:8px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:15px;background:white}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.actions{display:grid;gap:10px}.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:800;background:var(--navy);color:white}.btn.secondary{background:#f1f3f8;color:var(--ink)}.btn.orange{background:#f2a62b;color:#2d2416}.btn.small{padding:9px 12px;font-size:13px}.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.mode{border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;background:white}.mode b{display:block}.mode span{font-size:12px;color:var(--muted)}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted)}.track{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin-bottom:22px}.track>div{height:100%;background:linear-gradient(90deg,#f2a62b,#e87945);width:0;transition:width .25s}
+.word-card{background:#f4f6fb;border:1px solid #e8ebf2;border-radius:20px;padding:28px 18px;text-align:center;margin-bottom:23px}.word-card .hint{font-size:12px;color:var(--muted)}.word{font-size:clamp(32px,8vw,46px);font-weight:900;margin:9px 0;letter-spacing:-1px}
+.section-label{font-size:14px;font-weight:900;margin:20px 0 10px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{border:1.5px solid var(--line);border-radius:13px;padding:13px 7px;background:white;font-weight:800}.choice.selected{border-color:#e9a12b;background:#fff5df;color:#80520a}.choice span{display:block;font-size:12px;font-weight:500;margin-top:3px;color:var(--muted)}
+.meanings{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.meaning{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:white;text-align:left;font-size:14px}.meaning.selected{border-color:#e9a12b;background:#fff5df}
+.feedback{border-radius:15px;padding:16px;margin-top:18px;background:#f4f6fb}.feedback.good{background:#e9f7ef;color:#176344}.feedback.bad{background:#fff0ef;color:#923e43}.feedback strong{display:block;font-size:18px;margin-bottom:6px}.answer{font-weight:800;margin-top:9px}
+footer{padding:16px 26px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+@media(max-width:520px){body{padding:10px}.app{border-radius:20px}header{padding:21px}main{padding:19px}.mode-grid{grid-template-columns:1fr 1fr}.stats{gap:7px}.stat{padding:11px}.meanings{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="header-row"><div><div class="kicker">DEUTSCH · LEKTION 6</div><div class="brand">짱구의 독일어 교실</div><div class="sub">Wo liegt der Teppich? · 단어 관사 훈련</div></div><div class="pill">35 WÖRTER</div></div></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><div class="big">📚</div><h2>오늘은 관사 정복이다!</h2><p class="muted">독일어 단어를 보고 성별과 한국어 뜻을 모두 맞혀 봐. 틀리면 짱구의 잔소리가 기다린다구!</p></div>
+<div class="stats"><div class="stat"><b>8</b><span>남성명사 · der</span></div><div class="stat"><b>13</b><span>여성명사 · die</span></div><div class="stat"><b>14</b><span>중성명사 · das</span></div></div>
+<div class="actions"><button class="btn orange" id="allBtn">전체 단어 섞어서 시작하기 →</button></div>
+<div class="mode-grid">
+<button class="mode" data-mode="der"><b>🔵 남성명사</b><span>der · 8개</span></button>
+<button class="mode" data-mode="die"><b>🌸 여성명사</b><span>die · 13개</span></button>
+<button class="mode" data-mode="das"><b>🟢 중성명사</b><span>das · 14개</span></button>
+<button class="mode" data-mode="wrong"><b>📝 오답 복습</b><span id="wrongCount">아직 오답 없음</span></button>
+</div>
+</section>
+<section id="quiz" class="screen">
+<div class="topline"><button class="btn secondary small" id="exitBtn">← 나가기</button><b id="counter">1 / 35</b><span id="streak">연속 정답 0</span></div>
+<div class="track"><div id="progress"></div></div>
+<div class="word-card"><div class="hint">이 독일어 명사의 관사와 뜻은?</div><div class="word" id="word">Teppich</div><div class="hint">관사 + 한국어 뜻, 두 가지를 모두 맞혀야 정답!</div></div>
+<div class="section-label">① 성별을 선택해</div>
+<div class="choices" id="genderChoices">
+<button class="choice" data-g="der">der<span>남성</span></button><button class="choice" data-g="die">die<span>여성</span></button><button class="choice" data-g="das">das<span>중성</span></button>
+</div>
+<div class="section-label">② 뜻을 선택해</div><div class="meanings" id="meaningChoices"></div>
+<div id="feedback" class="feedback" hidden></div>
+<button id="checkBtn" class="btn orange" style="width:100%;margin-top:18px" disabled>정답 확인!</button>
+<button id="nextBtn" class="btn" style="width:100%;margin-top:10px" hidden>다음 단어 →</button>
+</section>
+<section id="result" class="screen">
+<div class="hero" style="text-align:center"><div class="big">🏆</div><h2>시험 종료!</h2><div style="font-size:42px;font-weight:900" id="finalScore">0 / 35</div><p id="finalMessage" class="muted"></p></div>
+<div class="stats"><div class="stat"><b id="accuracy">0%</b><span>정답률</span></div><div class="stat"><b id="correctCount">0</b><span>맞힌 개수</span></div><div class="stat"><b id="wrongResult">0</b><span>오답 개수</span></div></div>
+<h3>다시 공부할 오답</h3><div id="wrongList" class="muted" style="line-height:2;margin-bottom:20px"></div>
+<div class="actions"><button class="btn orange" id="reviewBtn">틀린 단어 다시 풀기</button><button class="btn secondary" id="homeBtn">처음 화면으로</button></div>
+</section>
+</main><footer><span>짱구의 독일어 교실</span><span>학습 자료 · Lektion 6</span></footer>
+</div>
+<script>
+const words=[
+["Computer","컴퓨터","der"],["Schrank","옷장","der"],["Spiegel","거울","der"],["Tisch","책상","der"],["Stuhl","의자","der"],["Teppich","양탄자","der"],["Boden","바닥","der"],["Kugelschreiber","볼펜","der"],
+["Küche","부엌","die"],["Lampe","전등","die"],["Wand","벽","die"],["Wohnung","집","die"],["Arbeit","일, 작업","die"],["Tasche","가방","die"],["Ecke","모퉁이","die"],["Schule","학교","die"],["Jacke","자켓","die"],["CD","CD","die"],["Puppe","인형","die"],["Zeitschrift","잡지","die"],["Vase","꽃병","die"],
+["Bild","그림","das"],["Buch","책","das"],["Heft","공책","das"],["Regal","선반","das"],["Bücherregal","서가","das"],["Sofa","소파","das"],["Bad","욕실","das"],["Bett","침대","das"],["Büro","사무실","das"],["Zimmer","방","das"],["Arbeitszimmer","작업실","das"],["Wohnzimmer","거실","das"],["Schlafzimmer","침실","das"],["Kinderzimmer","아이방","das"],["WC","화장실","das"]
+];
+// Schule는 여성명사이며, 교재 표에서 중성 칸에 중복 인쇄된 항목은 제외.
+const $=id=>document.getElementById(id);
+let deck=[],pos=0,gender="",meaning="",locked=false,results=[],wrong=[],streak=0,mode="all";
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(indices,kind){if(!indices.length){alert("아직 복습할 오답이 없어! 먼저 전체 문제를 풀어 봐.");return;}deck=shuffle(indices);pos=0;gender="";meaning="";locked=false;results=[];wrong=[];streak=0;mode=kind;show("quiz");render();}
+function render(){const w=words[deck[pos]]; $("counter").textContent=(pos+1)+" / "+deck.length;$("streak").textContent="연속 정답 "+streak;$("progress").style.width=(pos/deck.length*100)+"%";$("word").textContent=w[0];$("feedback").hidden=true;$("nextBtn").hidden=true;$("checkBtn").hidden=false;$("checkBtn").disabled=true;locked=false;gender="";meaning="";
+document.querySelectorAll("[data-g]").forEach(b=>b.classList.remove("selected"));
+let opts=shuffle([...new Set([w[1],...shuffle(words.filter(x=>x[1]!==w[1]).map(x=>x[1])).slice(0,3)])]);
+$("meaningChoices").innerHTML="";opts.forEach(v=>{let b=document.createElement("button");b.className="meaning";b.textContent=v;b.onclick=()=>{if(locked)return;meaning=v;document.querySelectorAll(".meaning").forEach(x=>x.classList.toggle("selected",x===b));validate();};$("meaningChoices").appendChild(b);});
+}
+function validate(){$("checkBtn").disabled=!(gender&&meaning);}
+document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{if(locked)return;gender=b.dataset.g;document.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("selected",x===b));validate();}));
+$("checkBtn").onclick=()=>{if(locked)return;locked=true;const w=words[deck[pos]],ok=gender===w[2]&&meaning===w[1];results.push(ok);if(ok)streak++;else{streak=0;wrong.push(deck[pos]);}
+const f=$("feedback");f.hidden=false;f.className="feedback "+(ok?"good":"bad");let line=ok?"정답! 오호, 제법인데? 액션가면도 박수 치겠어!":(gender!==w[2]&&meaning!==w[1]?"관사도 뜻도 둘 다 틀렸잖아! 둘이 손잡고 가출했니?":gender!==w[2]?"관사는 어디 두고 왔어? der, die, das가 숨바꼭질 중이야?":"뜻이 완전히 딴 데 갔잖아! 단어가 독일로 도망가겠어!");
+f.innerHTML="<strong>"+(ok?"🎉 정답!":"😵 땡! 오답입니다!")+"</strong>"+line+'<div class="answer">정답: '+w[2]+" "+w[0]+" — "+w[1]+"</div>";
+$("checkBtn").hidden=true;$("nextBtn").hidden=false;$("nextBtn").textContent=pos+1===deck.length?"결과 보기":"다음 단어 →";$("streak").textContent="연속 정답 "+streak;$("progress").style.width=((pos+1)/deck.length*100)+"%";};
+$("nextBtn").onclick=()=>{if(pos+1<deck.length){pos++;render();}else finish();};
+function finish(){show("result");const c=results.filter(Boolean).length,t=results.length; $("finalScore").textContent=c+" / "+t;$("accuracy").textContent=Math.round(c/t*100)+"%";$("correctCount").textContent=c;$("wrongResult").textContent=t-c;$("finalMessage").textContent=c===t?"완벽해! 오늘의 독일어 왕은 바로 너!":c>=t*.8?"훌륭해! 몇 개만 더 복습하면 되겠어.":c>=t*.55?"나쁘지 않아. 오답만 잡으면 실력이 쑥쑥 오르겠어!":"어이쿠! 독일어 단어들이 단체로 도망갔어. 복습 출동!";
+$("wrongList").innerHTML=wrong.length?wrong.map(i=>{let w=words[i];return "<div><b>"+w[2]+" "+w[0]+"</b> — "+w[1]+"</div>"}).join(""):"오답이 없어! 완벽한데?";
+$("wrongCount").textContent=wrong.length?wrong.length+"개 복습하기":"아직 오답 없음";$("reviewBtn").disabled=!wrong.length;}
+$("allBtn").onclick=()=>start(words.map((_,i)=>i),"all");
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{let m=b.dataset.mode;start(words.map((w,i)=>w[2]===m?i:-1).filter(i=>i>=0),m);});
+$("exitBtn").onclick=()=>show("home");$("homeBtn").onclick=()=>show("home");$("reviewBtn").onclick=()=>start(wrong,"wrong");
+</script>
+</body></html>
