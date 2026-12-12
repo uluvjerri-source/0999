@@ -78,7 +78,7 @@ $("meaningChoices").innerHTML="";opts.forEach(v=>{let b=document.createElement("
 function validate(){$("checkBtn").disabled=!(meaning&&(["der","die","das"].includes(mode)||gender));}
 document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{if(locked)return;gender=b.dataset.g;document.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("selected",x===b));validate();}));
 $("checkBtn").onclick=()=>{if(locked)return;locked=true;const w=words[deck[pos]],ok=(["der","die","das"].includes(mode)||gender===w[2])&&meaning===w[1];results.push(ok);if(ok)streak++;else{streak=0;wrong.push(deck[pos]);}
-const f=$("feedback");f.hidden=false;f.className="feedback "+(ok?"good":"bad");let line=ok?"정답! 오호, 제법인데? 액션가면도 박수 치겠어!":(gender!==w[2]&&meaning!==w[1]?"관사도 뜻도 둘 다 틀렸잖아! 둘이 손잡고 가출했니?":gender!==w[2]?"관사는 어디 두고 왔어? der, die, das가 숨바꼭질 중이야?":"뜻이 완전히 딴 데 갔잖아! 단어가 독일로 도망가겠어!");
+const f=$("feedback");f.hidden=false;f.className="feedback "+(ok?"good":"bad");let line=ok?"정답! 오호, 제법인데? 액션가면도 박수 치겠어!":(["der","die","das"].includes(mode)?"뜻이 완전히 딴 데 갔잖아! 단어가 독일로 도망가겠어!":(gender!==w[2]&&meaning!==w[1]?"관사도 뜻도 둘 다 틀렸잖아! 둘이 손잡고 가출했니?":gender!==w[2]?"관사는 어디 두고 왔어? der, die, das가 숨바꼭질 중이야?":"뜻이 완전히 딴 데 갔잖아! 단어가 독일로 도망가겠어!"));
 f.innerHTML="<strong>"+(ok?"🎉 정답!":"😵 땡! 오답입니다!")+"</strong>"+line+'<div class="answer">정답: '+w[2]+" "+w[0]+" — "+w[1]+"</div>";
 $("checkBtn").hidden=true;$("nextBtn").hidden=false;$("nextBtn").textContent=pos+1===deck.length?"결과 보기":"다음 단어 →";$("streak").textContent="연속 정답 "+streak;$("progress").style.width=((pos+1)/deck.length*100)+"%";};
 $("nextBtn").onclick=()=>{if(pos+1<deck.length){pos++;render();}else finish();};
