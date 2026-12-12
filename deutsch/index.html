@@ -24,28 +24,28 @@ footer{padding:16px 26px;border-top:1px solid var(--line);font-size:11px;color:v
 </head>
 <body>
 <div class="app">
-<header><div class="header-row"><div><div class="kicker">DEUTSCH · LEKTION 6</div><div class="brand">짱구의 독일어 교실</div><div class="sub">Wo liegt der Teppich? · 단어 관사 훈련</div></div><div class="pill">35 WÖRTER</div></div></header>
+<header><div class="header-row"><div><div class="kicker">DEUTSCH · LEKTION 6</div><div class="brand">짱구의 독일어 교실</div><div class="sub">Wo liegt der Teppich? · 단어 관사 훈련</div></div><div class="pill">36 WÖRTER</div></div></header>
 <main>
 <section id="home" class="screen active">
 <div class="hero"><div class="big">📚</div><h2>오늘은 관사 정복이다!</h2><p class="muted">독일어 단어를 보고 성별과 한국어 뜻을 모두 맞혀 봐. 틀리면 짱구의 잔소리가 기다린다구!</p></div>
-<div class="stats"><div class="stat"><b>8</b><span>남성명사 · der</span></div><div class="stat"><b>13</b><span>여성명사 · die</span></div><div class="stat"><b>14</b><span>중성명사 · das</span></div></div>
+<div class="stats"><div class="stat"><b>8</b><span>남성명사 · der</span></div><div class="stat"><b>13</b><span>여성명사 · die</span></div><div class="stat"><b>15</b><span>중성명사 · das</span></div></div>
 <div class="actions"><button class="btn orange" id="allBtn">전체 단어 섞어서 시작하기 →</button></div>
 <div class="mode-grid">
-<button class="mode" data-mode="der"><b>🔵 남성명사</b><span>der · 8개</span></button>
-<button class="mode" data-mode="die"><b>🌸 여성명사</b><span>die · 13개</span></button>
-<button class="mode" data-mode="das"><b>🟢 중성명사</b><span>das · 14개</span></button>
+<button class="mode" data-mode="der"><b>🔵 남성명사</b><span>der · 8개 · 뜻 맞히기</span></button>
+<button class="mode" data-mode="die"><b>🌸 여성명사</b><span>die · 13개 · 뜻 맞히기</span></button>
+<button class="mode" data-mode="das"><b>🟢 중성명사</b><span>das · 15개 · 뜻 맞히기</span></button>
 <button class="mode" data-mode="wrong"><b>📝 오답 복습</b><span id="wrongCount">아직 오답 없음</span></button>
 </div>
 </section>
 <section id="quiz" class="screen">
 <div class="topline"><button class="btn secondary small" id="exitBtn">← 나가기</button><b id="counter">1 / 35</b><span id="streak">연속 정답 0</span></div>
 <div class="track"><div id="progress"></div></div>
-<div class="word-card"><div class="hint">이 독일어 명사의 관사와 뜻은?</div><div class="word" id="word">Teppich</div><div class="hint">관사 + 한국어 뜻, 두 가지를 모두 맞혀야 정답!</div></div>
-<div class="section-label">① 성별을 선택해</div>
+<div class="word-card"><div class="hint" id="questionHint">이 독일어 명사의 관사와 뜻은?</div><div class="word" id="word">Teppich</div><div class="hint" id="instructionHint">관사 + 한국어 뜻, 두 가지를 모두 맞혀야 정답!</div></div>
+<div class="section-label" id="genderSection">① 성별을 선택해</div>
 <div class="choices" id="genderChoices">
 <button class="choice" data-g="der">der<span>남성</span></button><button class="choice" data-g="die">die<span>여성</span></button><button class="choice" data-g="das">das<span>중성</span></button>
 </div>
-<div class="section-label">② 뜻을 선택해</div><div class="meanings" id="meaningChoices"></div>
+<div class="section-label" id="meaningSection">② 뜻을 선택해</div><div class="meanings" id="meaningChoices"></div>
 <div id="feedback" class="feedback" hidden></div>
 <button id="checkBtn" class="btn orange" style="width:100%;margin-top:18px" disabled>정답 확인!</button>
 <button id="nextBtn" class="btn" style="width:100%;margin-top:10px" hidden>다음 단어 →</button>
@@ -70,14 +70,14 @@ let deck=[],pos=0,gender="",meaning="",locked=false,results=[],wrong=[],streak=0
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function start(indices,kind){if(!indices.length){alert("아직 복습할 오답이 없어! 먼저 전체 문제를 풀어 봐.");return;}deck=shuffle(indices);pos=0;gender="";meaning="";locked=false;results=[];wrong=[];streak=0;mode=kind;show("quiz");render();}
-function render(){const w=words[deck[pos]]; $("counter").textContent=(pos+1)+" / "+deck.length;$("streak").textContent="연속 정답 "+streak;$("progress").style.width=(pos/deck.length*100)+"%";$("word").textContent=w[0];$("feedback").hidden=true;$("nextBtn").hidden=true;$("checkBtn").hidden=false;$("checkBtn").disabled=true;locked=false;gender="";meaning="";
+function render(){const w=words[deck[pos]]; const genderOnly=["der","die","das"].includes(mode); $("genderSection").hidden=genderOnly; $("genderChoices").hidden=genderOnly; $("meaningSection").textContent=genderOnly?"한국어 뜻을 선택해":"② 뜻을 선택해"; $("questionHint").textContent=genderOnly?"이 독일어 명사의 뜻은?":"이 독일어 명사의 관사와 뜻은?"; $("instructionHint").textContent=genderOnly?"관사는 이미 정해져 있어! 한국어 뜻만 맞히면 정답!":"관사 + 한국어 뜻, 두 가지를 모두 맞혀야 정답!"; $("counter").textContent=(pos+1)+" / "+deck.length;$("streak").textContent="연속 정답 "+streak;$("progress").style.width=(pos/deck.length*100)+"%";$("word").textContent=w[0];$("feedback").hidden=true;$("nextBtn").hidden=true;$("checkBtn").hidden=false;$("checkBtn").disabled=true;locked=false;gender="";meaning="";
 document.querySelectorAll("[data-g]").forEach(b=>b.classList.remove("selected"));
 let opts=shuffle([...new Set([w[1],...shuffle(words.filter(x=>x[1]!==w[1]).map(x=>x[1])).slice(0,3)])]);
 $("meaningChoices").innerHTML="";opts.forEach(v=>{let b=document.createElement("button");b.className="meaning";b.textContent=v;b.onclick=()=>{if(locked)return;meaning=v;document.querySelectorAll(".meaning").forEach(x=>x.classList.toggle("selected",x===b));validate();};$("meaningChoices").appendChild(b);});
 }
-function validate(){$("checkBtn").disabled=!(gender&&meaning);}
+function validate(){$("checkBtn").disabled=!(meaning&&(["der","die","das"].includes(mode)||gender));}
 document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{if(locked)return;gender=b.dataset.g;document.querySelectorAll("[data-g]").forEach(x=>x.classList.toggle("selected",x===b));validate();}));
-$("checkBtn").onclick=()=>{if(locked)return;locked=true;const w=words[deck[pos]],ok=gender===w[2]&&meaning===w[1];results.push(ok);if(ok)streak++;else{streak=0;wrong.push(deck[pos]);}
+$("checkBtn").onclick=()=>{if(locked)return;locked=true;const w=words[deck[pos]],ok=(["der","die","das"].includes(mode)||gender===w[2])&&meaning===w[1];results.push(ok);if(ok)streak++;else{streak=0;wrong.push(deck[pos]);}
 const f=$("feedback");f.hidden=false;f.className="feedback "+(ok?"good":"bad");let line=ok?"정답! 오호, 제법인데? 액션가면도 박수 치겠어!":(gender!==w[2]&&meaning!==w[1]?"관사도 뜻도 둘 다 틀렸잖아! 둘이 손잡고 가출했니?":gender!==w[2]?"관사는 어디 두고 왔어? der, die, das가 숨바꼭질 중이야?":"뜻이 완전히 딴 데 갔잖아! 단어가 독일로 도망가겠어!");
 f.innerHTML="<strong>"+(ok?"🎉 정답!":"😵 땡! 오답입니다!")+"</strong>"+line+'<div class="answer">정답: '+w[2]+" "+w[0]+" — "+w[1]+"</div>";
 $("checkBtn").hidden=true;$("nextBtn").hidden=false;$("nextBtn").textContent=pos+1===deck.length?"결과 보기":"다음 단어 →";$("streak").textContent="연속 정답 "+streak;$("progress").style.width=((pos+1)/deck.length*100)+"%";};
